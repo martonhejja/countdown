@@ -9,7 +9,7 @@
 #define HOUR (60 * MINUTE)
 #define DAY (24 * HOUR)
 #define MONTH (28 * DAY)
-#define YEAR (13 * MONTH)
+#define YEAR (13 * MONTH + 1 * DAY)
 
 int main() {
 	HANDLE c = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -44,20 +44,21 @@ int main() {
 			event.tm_mon--;
 			time_t then = mktime(&event);
 			time_t diff = then - now;
+			time_t diff2 = diff; // Bugfix: pre-save diff
 			int years = diff / YEAR;
-			diff -= years * YEAR;
+			diff -= (size_t)years * YEAR;
 			int months = diff / MONTH; // Lunar months
-			diff -= months * MONTH;
+			diff -= (size_t)months * MONTH;
 			int days = diff / DAY;
-			diff -= days * DAY;
+			diff -= (size_t)days * DAY;
 			int hours = diff / HOUR;
-			diff -= hours * HOUR;
+			diff -= (size_t)hours * HOUR;
 			int minutes = diff / MINUTE;
-			diff -= minutes * MINUTE;
+			diff -= (size_t)minutes * MINUTE;
 
 			// Message, if necessary
 			if (fgets(buf, BUFSIZ, f) == NULL) break;
-			if (diff > 0) // Output diff
+			if (diff2 > 0) // Output diff // Bugfix: use diff2, otherwise seconds=0 would not trigger this
 				printf("%d year(s), %d month(s), %d days(s), %02d:%02d:%02lld\n\n", years, months, days, hours, minutes, diff);
 			else { // Print message
 				// Correct message string
@@ -70,10 +71,10 @@ int main() {
 		rewind(f);
 
 		// Clear console
-		CONSOLE_SCREEN_BUFFER_INFO csbi;
-		GetConsoleScreenBufferInfo(c, &csbi);
-		int read_ = 0;
-		FillConsoleOutputCharacter(c, TEXT(' '), csbi.dwSize.X * csbi.dwSize.Y, co, &read_);
+		//CONSOLE_SCREEN_BUFFER_INFO csbi;
+		//GetConsoleScreenBufferInfo(c, &csbi);
+		//int read_ = 0;
+		//FillConsoleOutputCharacter(c, TEXT(' '), csbi.dwSize.X * csbi.dwSize.Y, co, &read_);
 		SetConsoleCursorPosition(c, co);
 	}
 

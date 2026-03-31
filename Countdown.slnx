@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Countdown.vcxproj" />
+  <Project Path="Countdown.vcxproj" Id="e1493fb3-cc96-48db-8e96-a99514fa345a" />
 </Solution>
