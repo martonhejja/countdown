@@ -14,8 +14,11 @@
 int main() {
 	HANDLE c = GetStdHandle(STD_OUTPUT_HANDLE);
 	const COORD co = { 0, 0 };
-
-	//printf("Welcome to Countdown.exe!\n\n");
+	// Disable cursor
+	CONSOLE_CURSOR_INFO cci;
+	GetConsoleCursorInfo(c, &cci);
+	cci.bVisible = FALSE;
+	SetConsoleCursorInfo(c, &cci);
 
 	FILE* f = fopen("countdown.txt", "r");
 	if (f == NULL) {
@@ -70,7 +73,7 @@ int main() {
 		Sleep(1000);
 		rewind(f);
 
-		// Clear console
+		// Clear console - redraw used instead
 		//CONSOLE_SCREEN_BUFFER_INFO csbi;
 		//GetConsoleScreenBufferInfo(c, &csbi);
 		//int read_ = 0;
